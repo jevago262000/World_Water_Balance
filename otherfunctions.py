@@ -103,7 +103,7 @@ def water_balance(image, image_list, ee, whc, k):
     new_st = new_st.where(zone2, zone2_st)
 
     # Calculation of AET in zone 2
-    zone2_aet = new_ep.add(new_st).subtract(prev_st).rename("aet")
+    zone2_aet = new_ep.add(prev_st).subtract(new_st).rename("aet")
     # Implementation of zone 2 values for AET
     new_aet = new_aet.where(zone2, zone2_aet)
 
